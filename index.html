@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>给伊涵的一封情书 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <canvas id="petals"></canvas>
+
+  <!-- 开场 -->
+  <section id="intro" class="screen active">
+    <div class="intro-content">
+      <p class="intro-hint">轻触屏幕，开启一段旅程 ✨</p>
+      <div class="name-glow">
+        <span class="char" style="--i:0">郭</span>
+        <span class="char" style="--i:1">伊</span>
+        <span class="char" style="--i:2">涵</span>
+      </div>
+      <p class="intro-sub">有人，想对你说一句话</p>
+      <button class="btn-start" id="btnStart">
+        <span>打开心扉</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- 信封 -->
+  <section id="envelope" class="screen">
+    <div class="envelope-wrapper">
+      <p class="section-title">有一封信，只写给你</p>
+      <div class="envelope" id="envelopeBox">
+        <div class="envelope-back"></div>
+        <div class="letter" id="letter">
+          <div class="letter-inner">
+            <p class="letter-dear">亲爱的伊涵：</p>
+            <p class="letter-line" data-delay="0">从遇见你的那一刻起，</p>
+            <p class="letter-line" data-delay="1">我的世界便多了一抹温柔的光。</p>
+            <p class="letter-line" data-delay="2">你的笑容，像春日的第一缕阳光，</p>
+            <p class="letter-line" data-delay="3">悄悄照进我心里最柔软的地方。</p>
+            <p class="letter-line" data-delay="4">每一次与你相遇，</p>
+            <p class="letter-line" data-delay="5">心跳都会不自觉地加快半拍。</p>
+            <p class="letter-line" data-delay="6">我想把这份心意，</p>
+            <p class="letter-line" data-delay="7">郑重地交到你手中。</p>
+            <p class="letter-sign">—— 一个默默喜欢你的人</p>
+          </div>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-front"></div>
+        <div class="seal">💌</div>
+      </div>
+      <p class="tap-hint" id="tapHint">点击信封，拆开看看</p>
+    </div>
+  </section>
+
+  <!-- 时光胶囊 -->
+  <section id="memories" class="screen">
+    <p class="section-title">关于你，我记住了这些</p>
+    <div class="memory-cards">
+      <div class="memory-card" style="--delay:0">
+        <div class="card-icon">🌸</div>
+        <h3>你的温柔</h3>
+        <p>像晚风拂过心田，让人忍不住想要靠近</p>
+      </div>
+      <div class="memory-card" style="--delay:1">
+        <div class="card-icon">✨</div>
+        <h3>你的笑容</h3>
+        <p>是我见过最美的风景，百看不厌</p>
+      </div>
+      <div class="memory-card" style="--delay:2">
+        <div class="card-icon">🌙</div>
+        <h3>你的声音</h3>
+        <p>像月光一样，轻轻落在耳畔</p>
+      </div>
+      <div class="memory-card" style="--delay:3">
+        <div class="card-icon">💫</div>
+        <h3>你的存在</h3>
+        <p>让平凡的日子，都变成了值得纪念的日子</p>
+      </div>
+    </div>
+    <button class="btn-next" id="btnToQuestion">继续 →</button>
+  </section>
+
+  <!-- 告白 -->
+  <section id="confession" class="screen">
+    <div class="confession-box">
+      <div class="heart-ring">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="center-heart">❤️</div>
+      </div>
+      <h2 class="confession-text">
+        <span>郭伊涵</span>
+        <span class="question">你愿意，做我的女朋友吗？</span>
+      </h2>
+      <div class="answer-btns">
+        <button class="btn-yes" id="btnYes">愿意 💕</button>
+        <button class="btn-no" id="btnNo">再想想</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 成功 -->
+  <section id="success" class="screen">
+    <div class="success-content">
+      <div class="fireworks" id="fireworks"></div>
+      <h1 class="success-title">谢谢你，伊涵 💖</h1>
+      <p class="success-msg">从今天起，请多多指教</p>
+      <p class="success-date" id="successDate"></p>
+      <div class="floating-hearts" id="floatingHearts"></div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
