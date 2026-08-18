@@ -3,28 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>给伊涵的一封情书 💕</title>
+  <title>郭伊涵，七夕快乐 💕</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <canvas id="stars"></canvas>
   <canvas id="petals"></canvas>
+  <audio id="bgm" loop preload="auto" playsinline src="music.mp3"></audio>
 
-  <!-- 开场 -->
   <section id="intro" class="screen active">
+    <div class="milky-way"></div>
+    <svg class="magpie magpie-l" viewBox="0 0 64 40" aria-hidden="true">
+      <path fill="#e8eef8" d="M8 22c8-10 22-16 36-12 4 1 10 6 14 12-8-2-16 1-22 6-8 6-18 8-28 4 4-4 6-8 0-10z"/>
+      <circle cx="48" cy="16" r="1.6" fill="#1a1a2e"/>
+    </svg>
+    <svg class="magpie magpie-r" viewBox="0 0 64 40" aria-hidden="true">
+      <path fill="#f4e9f8" d="M56 22c-8-10-22-16-36-12-4 1-10 6-14 12 8-2 16 1 22 6 8 6 18 8 28 4-4-4-6-8 0-10z"/>
+      <circle cx="16" cy="16" r="1.6" fill="#1a1a2e"/>
+    </svg>
     <div class="intro-content">
-      <p class="intro-hint">轻触屏幕，开启一段旅程 ✨</p>
+      <p class="intro-date">农历七月初七 · 2026</p>
+      <p class="intro-hint">轻触屏幕，渡一座只为你搭的桥 ✨</p>
       <div class="name-glow">
         <span class="char" style="--i:0">郭</span>
         <span class="char" style="--i:1">伊</span>
         <span class="char" style="--i:2">涵</span>
       </div>
-      <p class="intro-sub">有人，想对你说一句话</p>
+      <p class="intro-poem">直到你降临</p>
+      <p class="intro-sub">有人把一整年的喜欢，都藏进今晚</p>
       <button class="btn-start" id="btnStart">
-        <span>打开心扉</span>
+        <span>点开，听这首歌</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M5 12h14M12 5l7 7-7 7"/>
         </svg>
@@ -32,93 +43,63 @@
     </div>
   </section>
 
-  <!-- 信封 -->
-  <section id="envelope" class="screen">
-    <div class="envelope-wrapper">
-      <p class="section-title">有一封信，只写给你</p>
-      <div class="envelope" id="envelopeBox">
-        <div class="envelope-back"></div>
-        <div class="letter" id="letter">
-          <div class="letter-inner">
-            <p class="letter-dear">亲爱的伊涵：</p>
-            <p class="letter-line" data-delay="0">从遇见你的那一刻起，</p>
-            <p class="letter-line" data-delay="1">我的世界便多了一抹温柔的光。</p>
-            <p class="letter-line" data-delay="2">你的笑容，像春日的第一缕阳光，</p>
-            <p class="letter-line" data-delay="3">悄悄照进我心里最柔软的地方。</p>
-            <p class="letter-line" data-delay="4">每一次与你相遇，</p>
-            <p class="letter-line" data-delay="5">心跳都会不自觉地加快半拍。</p>
-            <p class="letter-line" data-delay="6">我想把这份心意，</p>
-            <p class="letter-line" data-delay="7">郑重地交到你手中。</p>
-            <p class="letter-sign">—— 一个默默喜欢你的人</p>
+  <section id="finale" class="screen finale-screen">
+    <div class="finale-bg" id="finaleBg"></div>
+    <div class="sparkles" id="sparkles"></div>
+    <div class="finale-layout">
+      <div class="finale-left">
+        <div class="finale-titles">
+          <h1 class="title-main">七夕</h1>
+          <h2 class="title-sub">For Yihan</h2>
+          <span class="title-tag">两情若是久长时</span>
+          <p class="song-meta">阿肆 · 直到你降临</p>
+        </div>
+
+        <div class="player-stage">
+          <div class="lyrics" id="lyrics"></div>
+          <div class="vinyl-wrap">
+            <div class="vinyl" id="vinyl">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label" id="vinylPhoto"></div>
+              <div class="vinyl-hole"></div>
+            </div>
           </div>
         </div>
-        <div class="envelope-flap"></div>
-        <div class="envelope-front"></div>
-        <div class="seal">💌</div>
-      </div>
-      <p class="tap-hint" id="tapHint">点击信封，拆开看看</p>
-    </div>
-  </section>
 
-  <!-- 时光胶囊 -->
-  <section id="memories" class="screen">
-    <p class="section-title">关于你，我记住了这些</p>
-    <div class="memory-cards">
-      <div class="memory-card" style="--delay:0">
-        <div class="card-icon">🌸</div>
-        <h3>你的温柔</h3>
-        <p>像晚风拂过心田，让人忍不住想要靠近</p>
+        <div class="player-ui">
+          <div class="wave" id="wave"></div>
+          <div class="time-row">
+            <span id="timeNow">00:00</span>
+            <span id="timeAll">00:00</span>
+          </div>
+          <div class="seek" id="seek">
+            <div class="seek-fill" id="seekFill"></div>
+            <span class="seek-heart" id="seekHeart">♥</span>
+          </div>
+          <div class="ctrl-row">
+            <button class="icon-btn" id="btnLike" title="喜欢">♥</button>
+            <button class="icon-btn" id="btnRepeat" title="循环">⟳</button>
+            <button class="icon-btn" id="btnPrev" title="上一张">⏮</button>
+            <button class="icon-btn play-btn" id="btnPlay" title="播放">❚❚</button>
+            <button class="icon-btn" id="btnNext" title="下一张">⏭</button>
+            <button class="icon-btn" id="btnShuffle" title="随机">⧉</button>
+          </div>
+        </div>
       </div>
-      <div class="memory-card" style="--delay:1">
-        <div class="card-icon">✨</div>
-        <h3>你的笑容</h3>
-        <p>是我见过最美的风景，百看不厌</p>
-      </div>
-      <div class="memory-card" style="--delay:2">
-        <div class="card-icon">🌙</div>
-        <h3>你的声音</h3>
-        <p>像月光一样，轻轻落在耳畔</p>
-      </div>
-      <div class="memory-card" style="--delay:3">
-        <div class="card-icon">💫</div>
-        <h3>你的存在</h3>
-        <p>让平凡的日子，都变成了值得纪念的日子</p>
-      </div>
-    </div>
-    <button class="btn-next" id="btnToQuestion">继续 →</button>
-  </section>
 
-  <!-- 告白 -->
-  <section id="confession" class="screen">
-    <div class="confession-box">
-      <div class="heart-ring">
-        <div class="ring ring-1"></div>
-        <div class="ring ring-2"></div>
-        <div class="ring ring-3"></div>
-        <div class="center-heart">❤️</div>
-      </div>
-      <h2 class="confession-text">
-        <span>郭伊涵</span>
-        <span class="question">你愿意，做我的女朋友吗？</span>
-      </h2>
-      <div class="answer-btns">
-        <button class="btn-yes" id="btnYes">愿意 💕</button>
-        <button class="btn-no" id="btnNo">再想想</button>
+      <div class="finale-right">
+        <img class="hero-img on" id="finaleHeroA" alt="郭伊涵" />
+        <img class="hero-img" id="finaleHeroB" alt="郭伊涵" />
+        <div class="finale-right-mask"></div>
+        <div class="hero-caption">
+          <p class="hero-name">郭伊涵</p>
+          <p class="hero-wish" id="heroWish">我想把这一面，看一辈子</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 成功 -->
-  <section id="success" class="screen">
-    <div class="success-content">
-      <div class="fireworks" id="fireworks"></div>
-      <h1 class="success-title">谢谢你，伊涵 💖</h1>
-      <p class="success-msg">从今天起，请多多指教</p>
-      <p class="success-date" id="successDate"></p>
-      <div class="floating-hearts" id="floatingHearts"></div>
-    </div>
-  </section>
-
+  <div class="floating-hearts" id="floatingHearts"></div>
   <script src="script.js"></script>
 </body>
 </html>
